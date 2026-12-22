@@ -1,0 +1,16 @@
+.entries { display: flex; justify-content: center; gap: 72px; margin-top: 28px; }
+.entries li { position: relative; }
+.entries div { transition: opacity 0.3s ease; }
+.entries h3 { font-size: 20px; line-height: 1.35; white-space: nowrap; }
+.entries p { margin-top: 6px; color: var(--soft); }
+.entries li[data-dim] div { opacity: 0.32; }
+.entries li + li::before { content: ""; position: absolute; left: -36px; top: 50%; width: 1px; height: 52px; margin-top: -26px; background: var(--rule); }
+@media (hover: hover) {
+  .entries:hover div { opacity: 0.28; }
+  .entries li:hover div { opacity: 1; }
+}
+@media (max-width: 939px) {
+  .entries { flex-direction: column; align-items: center; gap: 45px; }
+  .entries h3 { font-size: 21px; }
+  .entries li + li::before { left: 50%; top: -23px; width: 240px; height: 1px; margin: 0 0 0 -120px; }
+}

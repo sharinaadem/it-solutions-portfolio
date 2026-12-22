@@ -1,0 +1,15 @@
+.contact { padding: var(--gap) 0; text-align: center; }
+.contact h2 { margin-bottom: 10px; }
+.mail { position: relative; display: inline-block; padding: 9px 0 10px; }
+.mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--ink); }
+.mail[data-seen]::after { transform-origin: left; animation: draw 0.8s var(--glide) 0.15s backwards; }
+.links { display: flex; justify-content: center; gap: 24px; margin-top: 4px; font-size: 16px; color: var(--soft); }
+.links a { padding: 9px 0; }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes redraw {
+  0% { transform: scaleX(1); transform-origin: right; }
+  38% { transform: scaleX(0); transform-origin: right; }
+  39% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+@media (hover: hover) { .mail:hover::after { animation: redraw 0.75s cubic-bezier(0.4, 0, 0.2, 1); } }

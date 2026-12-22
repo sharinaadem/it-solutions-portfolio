@@ -1,0 +1,14 @@
+.logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 8px; max-width: 640px; margin: 34px auto 0; }
+.logos li { transition: opacity 0.3s ease; }
+.logos img {
+  width: 36px; height: 36px; margin: 0 auto 9px; object-fit: contain; filter: grayscale(1); opacity: 0.78;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.45s var(--glide);
+}
+.logos span { display: block; font-size: 15px; line-height: 1.4; color: var(--soft); }
+.logos li[data-on] img { filter: none; opacity: 1; }
+@media (hover: hover) {
+  .logos:hover li { opacity: 0.35; }
+  .logos li:hover { opacity: 1; }
+  .logos li:hover img { filter: none; opacity: 1; transform: scale(1.16); }
+}
+@media (max-width: 759px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

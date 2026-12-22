@@ -1,0 +1,8 @@
+.signature { width: 316px; max-width: 100%; margin: 0 auto; overflow: visible; }
+.pen { opacity: 0; animation: hold 2.4s linear backwards; }
+.pen path { fill: none; stroke: var(--ink); stroke-dasharray: 1 2; animation: write linear both; animation-timing-function: cubic-bezier(0.3, 0.25, 0.35, 1); }
+.ink { fill: var(--ink); animation: ink 0.25s linear 2s backwards; }
+@keyframes hold { 0%, 94% { opacity: 1; } to { opacity: 0; } }
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ink { from { opacity: 0; } }
+@media (max-width: 759px) { .signature { width: 268px; } }

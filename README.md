@@ -10,11 +10,14 @@ npm run dev      # http://localhost:3000
 npm run build    # finished site in /out
 ```
 
+The project pages in `/work` open only in the finished site. To try them, build, then run `npx serve out`.
+
 ## Change the content
 
 | What | Where |
 |---|---|
 | Projects | `data/projects.ts`, pictures in `public/projects` |
+| A project's own page | `public/work/<name>/index.html`, shared styles in `public/work/base.css` |
 | Email, links, CV, skills, background | `data/site.ts` |
 | Colours and spacing | top of `app/globals.css` |
 

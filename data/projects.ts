@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export type Platform = "Web" | "Desktop" | "Mobile";
 
 export type Project = {
@@ -15,7 +17,8 @@ export type Project = {
   picture: string;
 };
 
-const showcase = "https://sharinaadem.github.io/project-showcase/";
+// The project pages are plain HTML in /public/work, one folder each.
+const pages = asset("/work/");
 
 // To add a project, copy one entry and change it. The order here is the order on the page.
 export const projects: Project[] = [
@@ -23,14 +26,14 @@ export const projects: Project[] = [
     name: "CHARMS",
     line: "One trusted record for a homeowners association.",
     platforms: ["Web"],
-    href: `${showcase}charms/`,
+    href: `${pages}charms/`,
     picture: "charms",
   },
   {
     name: "Tambong",
     line: "QR check-in for big campus events.",
     platforms: ["Web"],
-    href: `${showcase}tambong/`,
+    href: `${pages}tambong/`,
     picture: "tambong",
   },
   {
@@ -44,7 +47,7 @@ export const projects: Project[] = [
     name: "Sulti",
     line: "Pitch practice with feedback.",
     platforms: ["Web"],
-    href: `${showcase}sulti/`,
+    href: `${pages}sulti/`,
     picture: "sulti",
   },
   {
@@ -59,7 +62,7 @@ export const projects: Project[] = [
     name: "Handum",
     line: "A year of photos as one shareable recap.",
     platforms: ["Web"],
-    href: `${showcase}handum/`,
+    href: `${pages}handum/`,
     picture: "handum",
   },
 ];

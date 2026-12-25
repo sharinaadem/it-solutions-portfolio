@@ -1,0 +1,61 @@
+/* Colors from the app's brand/tokens.css, v0.3 "Scrapbook". */
+:root {
+  --bg: #fff; --ink: #231f20; --soft: #5f595c; --line: #e5dfe1;
+  --cherry: #c2293a; --accent: var(--cherry); --on-accent: #fff; --focus: #c2293a; --round: 999px;
+  --head: "Handum Hand"; --text: "DM Sans";
+}
+h1, h2, h3 { font-weight: 700; line-height: 1; }
+h2 { font-size: clamp(38px, 5vw, 58px); }
+h3 { font-size: 30px; }
+.button { box-shadow: 3px 4px 0 -1px #fff, 3px 4px 0 0.5px var(--ink); outline: 1.75px solid var(--ink); outline-offset: -1px; }
+.button:hover { transform: translate(2px, 3px); }
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+
+.hero { padding-top: 40px; text-align: center; }
+.hero h1 { font-size: clamp(54px, 9vw, 112px); line-height: 0.92; }
+.hero h1 + p { max-width: 46ch; margin: 44px auto 28px; font-size: 19px; color: var(--soft); }
+
+/* The story pages hang from one string. */
+.line { position: relative; margin-top: 44px; overflow-x: auto; scrollbar-width: none; }
+.line::-webkit-scrollbar { display: none; }
+.line svg { position: absolute; top: 0; left: 0; width: 100%; height: 90px; fill: none; stroke: var(--ink); stroke-width: 1.75; }
+.line ul { display: grid; grid-template-columns: repeat(5, minmax(0, 236px)); justify-content: center; gap: 30px; padding: 0 32px 28px; }
+.line li { position: relative; padding: 9px 9px 0; height: 452px; border: 1.75px solid var(--ink); border-radius: 18px; background: #fff; transform-origin: 50% 0; transition: transform 0.6s cubic-bezier(.34, 1.56, .64, 1); }
+.line li::before { content: ""; position: absolute; top: -9px; left: calc(50% - 9px); width: 18px; height: 18px; border: 1.75px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, var(--ink) 0 3px, #fff 3.6px); }
+.line li img { width: 100%; height: calc(100% - 9px); object-fit: cover; border-radius: 10px; }
+.line li:nth-child(1) { margin-top: 26px; transform: rotate(-3deg); }
+.line li:nth-child(2) { margin-top: 44px; transform: rotate(1.6deg); }
+.line li:nth-child(3) { margin-top: 52px; transform: rotate(-1deg); }
+.line li:nth-child(4) { margin-top: 44px; transform: rotate(2.2deg); }
+.line li:nth-child(5) { margin-top: 26px; transform: rotate(-2deg); }
+@media (hover: hover) { .line li:hover { transform: rotate(0); } }
+
+.how { padding-top: 104px; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 36px; }
+.how li:nth-child(1) h3 { background: #a9d3f5; }
+.how li:nth-child(2) h3 { background: #f6d66b; }
+.how li:nth-child(3) h3 { background: #f3c6d3; }
+.how h3 { display: inline-block; padding: 8px 16px 11px; transform: rotate(-1.5deg); }
+.how li p { margin-top: 14px; color: var(--soft); }
+.video { margin-top: 44px; padding-top: 24px; border-top: 1.75px dashed #b4adaf; }
+
+.lock { margin-top: 104px; padding: 88px 0; background: var(--cherry); color: #fff; }
+.lock ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 36px; }
+.lock b, .lock span { display: block; }
+.lock b { font-size: 19px; }
+.lock span { margin-top: 4px; }
+
+@media (max-width: 1180px) {
+  .line ul { grid-template-columns: repeat(5, 212px); justify-content: start; width: max-content; margin-inline: auto; }
+  .line li { height: 408px; }
+  .line svg { width: 1250px; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: 20px; }
+  .hero h1 + p { margin-top: 30px; font-size: 17px; }
+  .line ul { gap: 22px; padding-inline: 24px; }
+  .how, .lock { margin-top: 0; }
+  .how { padding-top: 72px; }
+  .how ol, .lock ul { grid-template-columns: 1fr; gap: 28px; }
+  .lock { margin-top: 72px; padding: 64px 0; }
+}

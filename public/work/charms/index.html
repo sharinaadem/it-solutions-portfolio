@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHARMS, records for a homeowners association</title>
+  <meta name="description" content="CHARMS keeps a homeowners association's residents, lots, dues, repairs and notices in one record. A project by Sharina Adem.">
+  <meta property="og:title" content="CHARMS, records for a homeowners association">
+  <meta property="og:image" content="https://sharinaadem.dev/work/charms/assets/ledger.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/charms-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a href="./"><img src="assets/charms-logo.svg" alt="CHARMS" width="142" height="36"></a>
+    <a class="back" href="../../#work">All work</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>One trusted record for a homeowners association</h1>
+        <p>The office keeps the ledger. Homeowners see their own part of it, on any phone.</p>
+        <a class="button" href="https://charms-staging.vercel.app/">Open the app</a>
+        <small>Test version. You need an account to sign in.</small>
+      </div>
+      <div class="wrap street">
+        <!-- The app's own street drawing, standing on the window. -->
+        <svg viewBox="8 196 624 214" role="img" aria-label="A row of village homes">
+          <path class="t" d="M52 346 124 280 196 346z"/><path class="w" d="M66 346h116v62H66z"/><path d="M110 408v-32h28v32"/><path class="b" d="M148 360h20v20h-20z"/>
+          <path d="M350 246v-44h20v64"/><path class="t" d="M200 296 300 200 400 296z"/><path class="w" d="M218 296h164v112H218z"/><path d="M280 408v-52h40v52"/><path class="b" d="M236 318h26v26h-26zM338 318h26v26h-26z"/>
+          <path class="t" d="M404 332 474 266 544 332z"/><path class="w" d="M416 332h116v76H416z"/><path d="M458 408v-34h30v34"/><path class="b" d="M500 348h18v18h-18z"/>
+          <path d="M580 408v-54"/><circle class="t" cx="580" cy="320" r="34"/><path d="M580 346v-22M580 332l-12-12M580 328l12-10"/><path class="t" d="M14 408a22 22 0 0 1 44 0z"/>
+        </svg>
+        <img class="ledger" src="assets/ledger.webp" width="2000" height="1250" fetchpriority="high" alt="The office's Homeowners page: 21 residents, 71 percent paid, with a card for each home showing its lot and monthly dues.">
+      </div>
+      <p class="wrap sample">Screens show sample data.</p>
+    </section>
+
+    <section class="wrap who" aria-labelledby="who">
+      <h2 id="who">Who does what</h2>
+      <table>
+        <thead><tr><th scope="col"><span class="hide">Record</span></th><th scope="col">Office staff</th><th scope="col">Homeowner</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i style="--c:#0B8FA3"></i>Residents</th><td>Registers owners, household members, vehicles and pets</td><td>Checks their own profile</td></tr>
+          <tr><th scope="row"><i style="--c:#1EA0F0"></i>Blocks and lots</th><td>Sets each lot’s type and owner</td><td>Sees their lot</td></tr>
+          <tr><th scope="row"><i style="--c:#1FAA6B"></i>Monthly dues</th><td>Bills the month and records payments</td><td>Sees what’s paid and what’s due</td></tr>
+          <tr><th scope="row"><i style="--c:#F58220"></i>Repairs</th><td>Moves each request to done</td><td>Sends a request</td></tr>
+          <tr><th scope="row"><i style="--c:#F24A8B"></i>Announcements</th><td>Writes and publishes</td><td>Reads and acknowledges</td></tr>
+          <tr><th scope="row"><i style="--c:#E5334A"></i>Expenses</th><td>Logs spending and issues receipts</td><td class="none">Office only</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phones">
+      <div class="wrap">
+        <div>
+          <h2>Calm on the homeowner’s side</h2>
+          <p>Dues, notices and repair requests, in large readable type. Profiles are read-only: changes go through the office.</p>
+        </div>
+        <img src="assets/portal.webp" width="585" height="1170" loading="lazy" alt="Homeowner portal on a phone, showing Block 1, Lot 4 and a paid monthly assessment of 1,500 pesos.">
+        <img src="assets/bulletins.webp" width="585" height="1170" loading="lazy" alt="Official Bulletins on a phone, with a pinned water interruption notice and an Acknowledge button.">
+      </div>
+    </section>
+
+    <section class="wrap trust" aria-labelledby="trust">
+      <h2 id="trust">Why the record can be trusted</h2>
+      <ul>
+        <li><h3>Payments are never deleted</h3><p>A wrong one is voided with a reason and stays in the history.</p></li>
+        <li><h3>No emailed passwords</h3><p>New accounts start from a one-time link that expires in 72 hours.</p></li>
+        <li><h3>Changes leave a trail</h3><p>Sign-ins and edits are logged for the IT admin to review.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="wrap">
+      <h2>Built with</h2>
+      <p class="stack">Nuxt, Vue, Tailwind CSS, Pinia, NestJS, Prisma, PostgreSQL and Socket.IO</p>
+      <nav aria-label="More projects"><a href="../../#work">Made by Sharina Adem</a><a href="../tambong/">Next project: Tambong</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

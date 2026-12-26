@@ -1,0 +1,21 @@
+.box { display: none; }
+@media (max-width: 759px) {
+  .box { display: block; position: relative; justify-self: end; }
+}
+.box button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; }
+/* Two lines that cross when the menu is open. */
+.box i { position: relative; width: 18px; height: 12px; }
+.box i::before, .box i::after { content: ""; position: absolute; left: 0; top: 5px; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 0.35s var(--glide); }
+.box i::before { transform: translateY(-3.5px); }
+.box i::after { transform: translateY(3.5px); }
+.box[data-open] i::before { transform: rotate(45deg); }
+.box[data-open] i::after { transform: rotate(-45deg); }
+.box nav {
+  position: absolute; top: 48px; right: 0; display: grid; min-width: 148px; padding: 8px 0; border-radius: 22px; font-size: 18px;
+  background-color: rgb(255 255 255 / 0.86); box-shadow: 0 0 0 1px rgb(221 218 227 / 0.75), 0 10px 30px rgb(42 39 48 / 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  opacity: 0; visibility: hidden; transform: scale(0.94) translateY(-6px); transform-origin: 100% 0;
+  transition: opacity 0.2s ease, transform 0.35s var(--glide), visibility 0s 0.35s;
+}
+.box[data-open] nav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.box nav a { display: flex; align-items: center; min-height: 46px; padding: 0 24px; }

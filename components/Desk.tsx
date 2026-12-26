@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { asset } from "@/lib/asset";
 import { followLink, openProject, travelTo } from "@/lib/travel";
+import { PhoneMenu } from "./PhoneMenu";
 import { Signature } from "./Signature";
 import css from "./Desk.module.css";
 
@@ -106,6 +107,7 @@ export function Desk() {
           <nav aria-label="Contact">
             <a className="link" href="#contact" onClick={followLink}>Contact</a>
           </nav>
+          <PhoneMenu />
           <p>{site.tagline}</p>
         </header>
         <div className={css.foot}>

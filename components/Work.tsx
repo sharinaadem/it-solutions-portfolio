@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { projects, type Platform, type Project } from "@/data/projects";
 import { asset } from "@/lib/asset";
 import { askPaint, isStill, useScrollPaint } from "@/lib/motion";
+import { OPEN_PROJECT } from "@/lib/travel";
 import css from "./Work.module.css";
 
 const filters = ["All", "Web", "Desktop", "Mobile"] as const;
@@ -51,6 +53,23 @@ export function Work() {
       events.forEach((name) => el.removeEventListener(name, stop));
       stop();
     };
+  }, [stop]);
+
+  // A project tapped on the monitor is waiting in the middle when the page arrives.
+  useEffect(() => {
+    const open = (event: Event) => {
+      stop();
+      flushSync(() => setFilter("All"));
+      const el = track.current;
+      const slot = el?.children[projects.findIndex((p) => p.picture === (event as CustomEvent<string>).detail)];
+      if (!el || !slot) return;
+      const box = el.getBoundingClientRect();
+      const card = slot.getBoundingClientRect();
+      el.scrollTo({ left: el.scrollLeft + card.left + card.width / 2 - box.left - box.width / 2, behavior: "instant" });
+      askPaint();
+    };
+    window.addEventListener(OPEN_PROJECT, open);
+    return () => window.removeEventListener(OPEN_PROJECT, open);
   }, [stop]);
 
   const go = (by: number) => {

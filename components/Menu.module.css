@@ -1,15 +1,17 @@
-.bar { position: sticky; top: 12px; z-index: 10; display: flex; justify-content: center; margin-top: 40px; pointer-events: none; }
-.menu {
-  display: flex; align-items: center; gap: 28px; height: 46px; padding: 0 10px; border-radius: 999px;
-  font-size: 16px; pointer-events: auto; background-color: rgb(255 255 255 / 0);
-  box-shadow: 0 0 0 1px rgb(221 218 227 / 0), 0 10px 30px rgb(42 39 48 / 0);
-  transition: gap 0.5s var(--glide), padding 0.5s var(--glide), background-color 0.3s ease, box-shadow 0.3s ease;
-}
-.menu a { padding: 9px 0; color: var(--soft); transition: color 0.3s ease, opacity 0.2s ease; }
-.menu[data-pill] {
-  gap: 20px; padding: 0 24px; background-color: rgb(255 255 255 / 0.78);
+.menu nav {
+  position: fixed; top: 12px; left: 50%; z-index: 10; display: flex; align-items: center; gap: 20px; height: 46px; padding: 0 24px;
+  border-radius: 999px; font-size: 16px; background-color: rgb(255 255 255 / 0.78);
   box-shadow: 0 0 0 1px rgb(221 218 227 / 0.75), 0 10px 30px rgb(42 39 48 / 0.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -14px);
+  transition: opacity 0.3s ease, transform 0.5s var(--glide), visibility 0s 0.3s;
 }
-.menu[data-pill] a { color: var(--ink); }
-@media (max-width: 759px) { .bar { margin-top: 20px; } }
+.menu[data-on] nav { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.menu nav a { padding: 9px 0; }
+.home { display: none; }
+.back { position: fixed; right: 16px; bottom: 16px; z-index: 5; font-size: 15px; visibility: hidden; transform: translateY(90px); transition: transform 0.35s var(--glide), visibility 0s 0.35s; }
+.menu[data-on]:not([data-end]) .back { visibility: visible; transform: none; transition-delay: 0s; }
+@media (max-width: 759px) {
+  .home { display: block; }
+  .back { display: none; }
+}

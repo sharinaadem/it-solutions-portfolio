@@ -20,6 +20,7 @@ The project pages in `/work` open only in the finished site. To try them, build,
 | A project's own page | `public/work/<name>/index.html`, shared styles in `public/work/base.css` |
 | Email, links, CV, skills, background | `data/site.ts` |
 | Colours and spacing | top of `app/globals.css` |
+| The 3D desk | `components/Desk.tsx`, scene in `lib/desk`, shapes and pictures in `public/desk` |
 
 **Add a project:** save two pictures, `name-1280.webp` and `name-720.webp`, then copy one entry in `data/projects.ts`.
 
@@ -31,4 +32,11 @@ The project pages in `/work` open only in the finished site. To try them, build,
 2. Push to `main`. The site builds and goes live by itself.
 3. With a domain: add it under **Settings > Pages > Custom domain**, then run the workflow once more.
 
-Font and logo credits are in `CREDITS.md`.
+## The 3D desk
+
+The page shows a still picture first, then loads the 3D (about 9 MB) and swaps it in. The still stays if the browser has no 3D or the visitor is saving data. The monitor lists whatever is in `data/projects.ts`, up to six projects.
+
+- Where she sits: `SEAT` at the top of `lib/desk/scene.js`.
+- After moving anything, take new stills: `start-*.webp` is the first frame, `front-*.webp` faces the visitor.
+
+Font, logo and 3D credits are in `CREDITS.md`.

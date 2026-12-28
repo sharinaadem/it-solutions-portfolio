@@ -34,9 +34,10 @@ The project pages in `/work` open only in the finished site. To try them, build,
 
 ## The 3D desk
 
-The page shows a still picture first, then loads the 3D (about 9 MB) and swaps it in. The still stays if the browser has no 3D or the visitor is saving data. The monitor lists whatever is in `data/projects.ts`, up to six projects.
+The page shows a still picture first, then loads the 3D (about 3 MB) and swaps it in. The still stays if the browser has no 3D or the visitor is saving data. The monitor lists whatever is in `data/projects.ts`, up to six projects.
 
-- Where she sits: `SEAT` at the top of `lib/desk/scene.js`.
+- Where she sits: `SEAT` at the top of `lib/desk/scene.js`. `figure` is her and the chair, `room` is the desk.
+- Add `?quality=full` or `?quality=light` to the address to see either version. Phones and slower computers get the light one by themselves.
 - After moving anything, take new stills: `start-*.webp` is the first frame, `front-*.webp` faces the visitor.
 
 Font, logo and 3D credits are in `CREDITS.md`.

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { asset } from "@/lib/asset";
+import { load } from "@/lib/desk/load.js";
 import { followLink, openProject, travelTo } from "@/lib/travel";
 import { PhoneMenu } from "./PhoneMenu";
 import { Signature } from "./Signature";
@@ -45,32 +46,38 @@ export function Desk() {
 
     const gone = new AbortController();
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const load = saving ? Promise.reject(new Error("Saving data")) : import("@/lib/desk/scene.js");
-    load
-      .then(({ start }) => {
-        if (gone.signal.aborted) return;
-        return start({
-          canvas: el,
-          projects: projects.map((p) => ({
-            id: p.picture,
-            name: p.name,
-            image: p.picture === "sample" ? null : asset(`/projects/${p.picture}-720.webp`),
-          })),
-          asset,
-          progress,
-          onProgress: (share: number) => bar.current?.style.setProperty("transform", `scaleX(${share})`),
-          onReady: () => setState("ready"),
-          onNear: setNear,
-          onOpen: (id: string | null) => {
-            if (id) openProject(id);
-            travelTo("work");
-          },
-          signal: gone.signal,
-        });
-      })
-      .catch(() => {
-        if (!gone.signal.aborted) setState("off");
+    const open = async () => {
+      if (saving) throw new Error("Saving data");
+      const data = load({
+        canvas: el,
+        asset,
+        onProgress: (share: number) => bar.current?.style.setProperty("transform", `scaleX(${share})`),
+        signal: gone.signal,
       });
+      // The 3D library and the shapes download together. Without a graphics chip, neither does.
+      const [{ start }] = await Promise.all([import("@/lib/desk/scene.js"), data]);
+      if (gone.signal.aborted) return;
+      await start({
+        canvas: el,
+        projects: projects.map((p) => ({
+          id: p.picture,
+          name: p.name,
+          image: p.picture === "sample" ? null : asset(`/projects/${p.picture}-720.webp`),
+        })),
+        data,
+        progress,
+        onReady: () => setState("ready"),
+        onNear: setNear,
+        onOpen: (id: string | null) => {
+          if (id) openProject(id);
+          travelTo("work");
+        },
+        signal: gone.signal,
+      });
+    };
+    open().catch(() => {
+      if (!gone.signal.aborted) setState("off");
+    });
     return () => {
       gone.abort();
       window.removeEventListener("scroll", paint);
@@ -124,18 +131,26 @@ export function Desk() {
   );
 }
 
+const kinds = ["avif", "webp"];
+
 /** "start" is the very first frame of the 3D, so one becomes the other. "front" stands on its own. */
 function Still({ front }: { front: boolean }) {
   const name = front ? "front" : "start";
-  const at = (file: string) => asset(`/desk/${file}.webp`);
+  const at = (file: string, kind: string) => asset(`/desk/${file}.${kind}`);
   const tall = "(max-aspect-ratio: 4/5)";
   const calm = "(prefers-reduced-motion: reduce)";
+  const sources = [
+    [`${calm} and ${tall}`, "front-tall"],
+    [calm, "front-wide"],
+    [tall, `${name}-tall`],
+    [undefined, `${name}-wide`],
+  ] as const;
   return (
     <picture className={css.still}>
-      <source media={`${calm} and ${tall}`} srcSet={at("front-tall")} />
-      <source media={calm} srcSet={at("front-wide")} />
-      <source media={tall} srcSet={at(`${name}-tall`)} />
-      <img src={at(`${name}-wide`)} alt="" fetchPriority="high" />
+      {sources.flatMap(([media, file]) =>
+        kinds.map((kind) => <source key={file + media + kind} media={media} type={`image/${kind}`} srcSet={at(file, kind)} />),
+      )}
+      <img src={at(`${name}-wide`, "webp")} alt="" fetchPriority="high" />
     </picture>
   );
 }

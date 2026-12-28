@@ -36,8 +36,9 @@ The project pages in `/work` open only in the finished site. To try them, build,
 
 The page shows a still picture first, then loads the 3D (about 3 MB) and swaps it in. The still stays if the browser has no 3D or the visitor is saving data. The monitor lists whatever is in `data/projects.ts`, up to six projects.
 
-- Where she sits: `SEAT` at the top of `lib/desk/scene.js`. `figure` is her and the chair, `room` is the desk.
+- Where she sits: `SEAT` at the top of `lib/desk/scene.js`. In the shapes file, `figure` is her and the chair, `room` is the desk.
 - Add `?quality=full` or `?quality=light` to the address to see either version. Phones and slower computers get the light one by themselves.
-- After moving anything, take new stills: `start-*.webp` is the first frame, `front-*.webp` faces the visitor.
+- After moving anything, take new stills: `start-*` is the first frame, `front-*` faces the visitor. Each needs an `.avif` and a `.webp`.
+- `load.js` fetches the files, `shapes.js` unpacks them in a worker. The shapes file is named after its contents, so give a changed file a new name.
 
 Font, logo and 3D credits are in `CREDITS.md`.

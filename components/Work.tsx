@@ -160,6 +160,8 @@ function Card({ project: p }: { project: Project }) {
             width={1374}
             height={714}
             alt=""
+            loading="lazy"
+            decoding="async"
           />
         )}
       </a>

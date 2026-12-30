@@ -46,8 +46,7 @@
 .hint i { width: 140px; height: 4px; overflow: hidden; border-radius: 2px; background: #dfe4f4; }
 .hint b { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.2s; }
 /* She turns round first, then the words come in. */
-.desk[data-state="ready"] .hint p { opacity: 1; animation: words 0.5s ease 2.6s backwards; }
-@keyframes words { from { opacity: 0; } }
+.desk[data-facing] .hint p { opacity: 1; }
 .desk[data-state="ready"] .hint i, .desk:not([data-live]) .hint i { opacity: 0; }
 .hint p, .hint i, .foot a, .top p { transition: opacity 0.35s ease; }
 /* Up close, the words step aside. */
